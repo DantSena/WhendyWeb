@@ -1,0 +1,183 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+  color: #790505;
+  line-height: 1.6;
+}
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Header dengan gradasi bergerak */
+header {
+  background: linear-gradient(-45deg, #800e13, #a31218, #d0171f, #800e13);
+  background-size: 300% 300%;
+  animation: gradientMove 8s ease infinite, fadeIn 1s ease-in-out;
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+  position: relative;
+}
+.highlight {
+  color: #fff;
+}
+.profile-img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  margin-bottom: 20px;
+}
+
+/* Identitas */
+.identitas ul {
+  list-style: none;
+  padding-left: 0;
+}
+.identitas li {
+  margin: 8px 0;
+  font-size: 16px;
+  animation: bounceIn 0.8s ease forwards;
+}
+
+/* Section Umum */
+section {
+  padding: 40px 0;
+}
+h2 {
+  margin-bottom: 20px;
+  color: #800e13;
+}
+
+/* Portofolio */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.project-card {
+  background-color: white;
+  padding: 20px;
+  border-left: 5px solid #1abc9c;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease-in, box-shadow 0.3s ease-in;
+}
+.project-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Tugas */
+.tugas-item {
+  background-color: #fff;
+  border-left: 5px solid #800e13;
+  margin-bottom: 30px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  animation: slideIn 0.5s ease forwards;
+}
+.tugas-item h3 {
+  margin-bottom: 10px;
+}
+.preview-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.tugas-item a {
+  color: #800e13;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+.tugas-item a:hover {
+  text-decoration: underline;
+  color: #ff5722;
+  transform: scale(1.05);
+  animation: glow 0.8s ease-in-out infinite alternate;
+}
+
+/* Kontak */
+.contact p {
+  margin: 10px 0;
+}
+
+/* Footer */
+footer {
+  background-color: #800e13;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+  animation: slideIn 0.5s ease forwards;
+}
+
+/* Keyframes Animasi */
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+      transform: translateY(-20px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+      opacity: 0;
+      transform: translateY(20px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+  80% {
+    transform: translateY(5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 5px #ffb3b3, 0 0 10px #ff9999, 0 0 20px #ff4d4d;
+  }
+  100% {
+    text-shadow: 0 0 10px #ffc1c1, 0 0 20px #ff8080, 0 0 30px #ff3333;
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
